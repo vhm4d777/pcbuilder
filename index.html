@@ -13,12 +13,12 @@
 <style>
 /* Layout: pitch + brief form on top; below it a build sheet: parts list on the left, sticky manifest (total, compatibility, AI note) on the right. */
 :root{
-  --bg:#F4F0FF; --panel:#FFFFFF; --panel2:#F5F1FF; --ink:#1A1033; --ink2:#5B5478; --line:#E2DAF7;
+  --bg:#ECE3FF; --panel:#FFFFFF; --panel2:#F5F0FF; --ink:#1A1033; --ink2:#574F78; --line:#DCD0F7;
   --accent:#7C3AED; --accent-ink:#FFFFFF; --accent-soft:#EFE7FF; --accent-text:#5B21B6;
   --ok:#0F7A49; --ok-bg:#DFF3E8; --warn:#8F5600; --warn-bg:#FFEFCF; --bad:#B3261E; --bad-bg:#FCE3E0;
   --overlay:rgba(20,10,40,.5);
   --grad:linear-gradient(120deg,#7C3AED 0%,#DB2777 60%,#F97316 100%);
-  --glow1:rgba(124,58,237,.16); --glow2:rgba(236,72,153,.12); --shadow:0 8px 28px rgba(76,29,149,.10);
+  --glow1:rgba(124,58,237,.30); --glow2:rgba(236,72,153,.24); --shadow:0 8px 28px rgba(76,29,149,.10);
   --display:'Unbounded','Onest',system-ui,sans-serif; --body:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 @media (prefers-color-scheme: dark){
@@ -270,6 +270,38 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .nb-spec{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:13.5px;color:var(--ink2)}
 .empty{color:var(--ink2);grid-column:1/-1}
 @media (max-width:760px){.pre-grid{grid-template-columns:1fr}.top{flex-direction:row;align-items:center}.top .ctl{justify-content:space-between}}
+/* === v2: bold look + beginner clarity === */
+.top{padding-block:18px 14px}
+.logo{font-size:18px}
+.logo svg{width:34px;height:34px}
+.hero{align-items:start}
+.hero>div:first-child{background:var(--grad);color:#fff;border-radius:24px;padding:34px 32px;box-shadow:0 18px 40px var(--glow1);position:relative;overflow:hidden}
+.hero>div:first-child::after{content:"";position:absolute;right:-80px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero>div:first-child h1{background:none;color:#fff;-webkit-background-clip:border-box;background-clip:border-box}
+.hero>div:first-child .lead{color:rgba(255,255,255,.92)}
+.hero .flow{position:relative;z-index:1}
+.hero .flow li{border-color:rgba(255,255,255,.28)!important;color:#fff}
+.hero .flow li::before{background:#fff;color:#7C3AED;font-weight:800}
+.tabs a{border-top:4px solid var(--tc)}
+.tabs .ti{background:var(--tc);color:#fff}
+.tabs a[data-tab="builder"]{--tc:#7C3AED}.tabs a[data-tab="model-3d"]{--tc:#0891B2}.tabs a[data-tab="prebuilt"]{--tc:#DB2777}
+.tabs a[data-tab="laptops"]{--tc:#EA580C}.tabs a[data-tab="headsets"]{--tc:#16A34A}.tabs a[data-tab="used"]{--tc:#CA8A04}
+.tabs a[aria-current="page"]{border-top-color:transparent;transform:translateY(-2px);box-shadow:0 12px 28px var(--glow1)}
+.help{font-size:15px;padding:14px 16px;align-items:center}
+.help .hi{font-size:26px;line-height:1;flex:none}
+.help b{display:block;font-size:15px;margin-bottom:2px}
+.form{gap:14px}
+.row2{align-items:start}
+.step{display:flex;align-items:center;gap:10px;font:700 15px var(--body);color:var(--ink);padding-top:12px;border-top:1px dashed var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step .sn{width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.step .optl{font-weight:500;color:var(--ink2);font-size:13px}
+#purposeLbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hint{font-size:12.5px;color:var(--ink2);line-height:1.4}
+.exp{font-size:13px;color:var(--accent-text);margin-top:2px}
+.go{height:56px;font-size:17px}
+.res-head h2{font-size:26px}
+@media (max-width:640px){.hero>div:first-child{padding:24px 20px;border-radius:18px}}
 @media (prefers-reduced-motion:reduce){.bar>div{transition:none}.spin{animation-duration:2s}}
 </style>
 
@@ -296,7 +328,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
     </nav>
 
   <div id="viewBuilder">
-  <div class="help"><b data-i="how"></b><span data-i="help_builder"></span></div>
+  <div class="help"><span class="hi" aria-hidden="true">💡</span><div><b data-i="how"></b><span data-i="help_builder"></span></div></div>
   <section class="hero">
     <div>
       <h1 data-i="heroTitle"></h1>
@@ -307,22 +339,28 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
     </div>
 
     <form class="panel form" id="form" autocomplete="off">
+      <div class="step"><span class="sn">1</span><span data-i="st1"></span></div>
       <div class="row2">
         <div class="fld"><label for="country" data-i="fCountry"></label><select class="inp" id="country"></select></div>
         <div class="fld"><label for="city" data-i="fCity"></label><input class="inp" id="city" list="cityList" maxlength="60"><datalist id="cityList"></datalist></div>
       </div>
       <div class="row2 keep">
         <div class="fld"><label for="currency" data-i="fCurrency"></label><select class="inp" id="currency"></select></div>
-        <div class="fld"><label for="rate" id="rateLbl"></label><input class="inp" id="rate" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div class="fld"><label for="rate" id="rateLbl"></label><input class="inp" id="rate" type="number" inputmode="decimal" min="0" step="any"><span class="hint" data-i="h_rate"></span></div>
       </div>
+      <div class="hint" data-i="h_country"></div>
+      <div class="step"><span class="sn">2</span><span data-i="st2"></span></div>
       <div class="budget">
         <div class="fld"><label for="budget" data-i="fBudget"></label>
           <div class="num"><input class="inp" id="budget" type="number" inputmode="numeric" min="0" step="any"><span class="cur" id="budgetCur"></span></div>
         </div>
         <input type="range" id="slider" min="300" max="5000" step="50" aria-label="Budget">
         <div class="rng"><span id="rngMin"></span><span id="rngMax"></span></div>
+        <span class="hint" data-i="h_budget"></span>
       </div>
+      <div class="step"><span class="sn">3</span><span data-i="st3"></span></div>
       <div class="fld"><span class="lbl" data-i="fPurpose" id="purposeLbl"></span><div class="chips" id="purposes" role="group" aria-labelledby="purposeLbl"></div></div>
+      <div class="step"><span class="sn">4</span><span data-i="st4"></span> <span class="optl" data-i="optional"></span></div>
       <div class="fld"><label for="desc" data-i="fDesc"></label><textarea class="inp" id="desc" maxlength="600"></textarea>
         <div class="ex" id="examples"></div></div>
       <button type="submit" class="go" id="go"><span id="goTxt"></span></button>
@@ -342,7 +380,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   </div>
 
   <section id="view3d" hidden>
-    <div class="help"><b data-i="how"></b><span data-i="help_3d"></span></div>
+    <div class="help"><span class="hi" aria-hidden="true">💡</span><div><b data-i="how"></b><span data-i="help_3d"></span></div></div>
     <div class="res-head"><h2 data-i="v_title"></h2><p id="v3dMeta"></p></div>
     <div class="v3d">
       <div class="panel stagebox">
@@ -375,14 +413,14 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   </section>
 
   <section id="viewPre" hidden>
-    <div class="help"><b data-i="how"></b><span data-i="help_pre"></span></div>
+    <div class="help"><span class="hi" aria-hidden="true">💡</span><div><b data-i="how"></b><span data-i="help_pre"></span></div></div>
     <div class="res-head"><h2 data-i="pre_title"></h2></div>
     <p class="lead2" data-i="pre_lead"></p>
     <div id="preBody"></div>
   </section>
 
   <section id="viewNb" hidden>
-    <div class="help"><b data-i="how"></b><span data-i="help_nb"></span></div>
+    <div class="help"><span class="hi" aria-hidden="true">💡</span><div><b data-i="how"></b><span data-i="help_nb"></span></div></div>
     <div class="res-head"><h2 data-i="nb_title"></h2><p data-i="nb_note"></p></div>
     <div class="v3d nb3" id="nb3">
       <div class="panel stagebox">
@@ -410,7 +448,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   </section>
 
   <section id="viewUsed" hidden>
-    <div class="help"><b data-i="how"></b><span data-i="help_used"></span></div>
+    <div class="help"><span class="hi" aria-hidden="true">💡</span><div><b data-i="how"></b><span data-i="help_used"></span></div></div>
     <div class="res-head"><h2 data-i="used_title"></h2><p data-i="used_note"></p></div>
     <div class="panel hs-filters" id="usedCtl"></div>
     <div id="usedRes"></div>
@@ -418,7 +456,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   </section>
 
   <section id="viewHs" hidden>
-    <div class="help"><b data-i="how"></b><span data-i="help_hs"></span></div>
+    <div class="help"><span class="hi" aria-hidden="true">💡</span><div><b data-i="how"></b><span data-i="help_hs"></span></div></div>
     <div class="res-head"><h2 data-i="hs_title"></h2><p data-i="hs_note"></p></div>
     <div class="panel hs-filters" id="hsFilters"></div>
     <div id="hsOnly"></div>
@@ -462,13 +500,29 @@ exLbl:['Примеры:','Examples:','Örnekler:'],
 ex1:['Тихий белый ПК для игр в 1440p','Quiet white PC for 1440p gaming','1440p oyun için sessiz beyaz PC'],
 ex2:['Компактный ПК для программирования, 32 ГБ памяти','Compact PC for programming, 32 GB RAM','Yazılım için kompakt PC, 32 GB RAM'],
 ex3:['Монтаж 4K видео, видеокарта NVIDIA','4K video editing, NVIDIA graphics','4K video kurgu, NVIDIA ekran kartı'],
-go:['Подобрать комплектующие','Pick the components','Parçaları seç'], going:['ИИ подбирает…','The AI is picking…','Yapay zekâ seçiyor…'],
+go:['🚀 Подобрать комплектующие','🚀 Pick the components','🚀 Parçaları seç'], going:['ИИ подбирает…','The AI is picking…','Yapay zekâ seçiyor…'],
 p_gaming:['Игры','Gaming','Oyun'], p_stream:['Игры и стриминг','Gaming and streaming','Oyun ve yayın'], p_office:['Работа и учёба','Work and study','İş ve ders'],
 p_programming:['Программирование','Programming','Yazılım'], p_video:['Видеомонтаж','Video editing','Video kurgu'], p_3d:['3D и рендер','3D and rendering','3D ve render'],
 p_ai:['ИИ и нейросети','AI and ML','Yapay zekâ'], p_other:['Другое','Other','Diğer'],
 s_cpu:['Процессор','Processor','İşlemci'], s_gpu:['Видеокарта','Graphics card','Ekran kartı'], s_mobo:['Материнская плата','Motherboard','Anakart'],
 s_ram:['Оперативная память','Memory (RAM)','Bellek (RAM)'], s_ssd:['SSD-накопитель','SSD','SSD'], s_psu:['Блок питания','Power supply','Güç kaynağı'],
 s_case:['Корпус','Case','Kasa'], s_cooler:['Охлаждение процессора','CPU cooling','İşlemci soğutması'],
+sd_cpu:['Мозг компьютера: от него зависит общая скорость','The brain of the PC: sets the overall speed','Bilgisayarın beyni: genel hızı belirler'],
+sd_gpu:['Рисует картинку: самое важное для игр и монтажа','Draws the picture: the key part for games and video','Görüntüyü çizer: oyun ve video için en önemli parça'],
+sd_mobo:['Основа, к которой подключаются все детали','The base board every part plugs into','Tüm parçaların takıldığı ana kart'],
+sd_ram:['Быстрая память: сколько программ работает без тормозов','Fast memory: how many apps run without lag','Hızlı bellek: kaç uygulama takılmadan çalışır'],
+sd_ssd:['Диск: здесь хранятся Windows, игры и файлы','Storage: holds Windows, games and files','Depolama: Windows, oyunlar ve dosyalar burada'],
+sd_psu:['Даёт электричество всем деталям','Powers every part','Tüm parçalara elektrik verir'],
+sd_case:['Коробка, в которой стоят все детали','The box that holds everything','Her şeyin içinde durduğu kutu'],
+sd_cooler:['Охлаждает процессор, чтобы он не перегревался','Keeps the processor from overheating','İşlemcinin aşırı ısınmasını önler'],
+st1:['Где вы живёте','Where you live','Nerede yaşıyorsunuz'],
+st2:['Сколько готовы потратить','How much you want to spend','Ne kadar harcamak istiyorsunuz'],
+st3:['Для чего нужен компьютер','What the PC is for','Bilgisayar ne için'],
+st4:['Пожелания своими словами','Wishes in your own words','Kendi sözlerinizle istekler'],
+optional:['(можно пропустить)','(optional)','(isteğe bağlı)'],
+h_country:['Страна нужна, чтобы показать цены в вашей валюте и ссылки на ваши магазины. Курс подставляется сам.','The country sets your currency and local store links. The rate fills in by itself.','Ülke, para biriminizi ve yerel mağaza bağlantılarını belirler. Kur kendiliğinden dolar.'],
+h_rate:['Сколько стоит 1 доллар. Обычно менять не нужно.','What 1 US dollar costs. Usually leave as is.','1 doların değeri. Genelde değiştirmeyin.'],
+h_budget:['Впишите сумму или двигайте ползунок. Это цена всех деталей без монитора и мышки.','Type an amount or drag the slider. This covers all parts, without monitor or mouse.','Tutarı yazın veya kaydırıcıyı sürükleyin. Monitör ve fare hariç tüm parçalar.'],
 resTitle:['Ваша сборка','Your build','Sizin derlemeniz'],
 integrated:['Встроенная графика процессора','Integrated CPU graphics','İşlemcinin tümleşik grafiği'],
 addGpu:['Добавить видеокарту','Add a graphics card','Ekran kartı ekle'],
@@ -1242,13 +1296,13 @@ function rowHTML(k,checks){
   const p=S.build[k];const iss=slotIssues(k,checks);
   const tag=iss?`<span class="tag ${iss==='error'?'bad':'warn'}">${iss==='error'?t('issueBad'):t('issueWarn')}</span>`:'';
   if(!p){
-    return `<div class="slot"><div class="thumb" style="color:var(--ink2)">${ART.gpu()}</div><div class="info"><div class="cat">${t('s_gpu')} ${tag}</div><div class="name">${t('integrated')}</div></div><div class="act"><div class="price">${money(0)}</div><div class="btns"><button type="button" class="btn pri" data-swap="gpu">${ICON.swap}${t('addGpu')}</button></div></div></div>`;
+    return `<div class="slot"><div class="thumb" style="color:var(--ink2)">${ART.gpu()}</div><div class="info"><div class="cat">${t('s_gpu')} ${tag}</div><div class="exp">${t('sd_gpu')}</div><div class="name">${t('integrated')}</div></div><div class="act"><div class="price">${money(0)}</div><div class="btns"><button type="button" class="btn pri" data-swap="gpu">${ICON.swap}${t('addGpu')}</button></div></div></div>`;
   }
   const sp=specs(k,p).map(x=>`<span><i>${t(x[0])}</i>${esc(x[1])}</span>`).join('');
   const links=storeLinks(p);
   const alt=links.slice(1).map(l=>`<a href="${l.u}" target="_blank" rel="noopener noreferrer">${esc(l.n)}</a>`).join('');
   return `<div class="slot" data-slot="${k}"><div class="thumb" style="color:${brandColor(p)}" title="${t('illus')}">${ART[k]()}</div>
-  <div class="info"><div class="cat">${t('s_'+k)} ${tag}</div><div class="name">${esc(p.name)}</div><div class="specs">${sp}</div></div>
+  <div class="info"><div class="cat">${t('s_'+k)} ${tag}</div><div class="exp">${t('sd_'+k)}</div><div class="name">${esc(p.name)}</div><div class="specs">${sp}</div></div>
   <div class="act"><div class="price">${money(p.price)}</div><div class="btns"><a class="btn pri" href="${links[0].u}" target="_blank" rel="noopener noreferrer">${esc(links[0].n)} ${ICON.ext}</a><button type="button" class="btn" data-swap="${k}">${ICON.swap}${t('replace')}</button></div></div>
   ${alt?`<div class="alt" style="grid-column:2 / -1"><span>${t('also')}</span>${alt}</div>`:''}</div>`;
 }
