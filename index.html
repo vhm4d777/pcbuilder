@@ -13,31 +13,21 @@
 <style>
 /* Layout: pitch + brief form on top; below it a build sheet: parts list on the left, sticky manifest (total, compatibility, AI note) on the right. */
 :root{
-  --bg:#ECE3FF; --panel:#FFFFFF; --panel2:#F5F0FF; --ink:#1A1033; --ink2:#574F78; --line:#DCD0F7;
-  --accent:#7C3AED; --accent-ink:#FFFFFF; --accent-soft:#EFE7FF; --accent-text:#5B21B6;
-  --ok:#0F7A49; --ok-bg:#DFF3E8; --warn:#8F5600; --warn-bg:#FFEFCF; --bad:#B3261E; --bad-bg:#FCE3E0;
-  --overlay:rgba(20,10,40,.5);
-  --grad:linear-gradient(120deg,#7C3AED 0%,#DB2777 60%,#F97316 100%);
-  --glow1:rgba(124,58,237,.30); --glow2:rgba(236,72,153,.24); --shadow:0 8px 28px rgba(76,29,149,.10);
+  --bg:#0C0410; --panel:#18091D; --panel2:#230F2A; --ink:#F8EDF5; --ink2:#C4A7BE; --line:#3B1A42;
+  --accent:#F43F5E; --accent-ink:#FFFFFF; --accent-soft:#3A0E2A; --accent-text:#FB7185;
+  --ok:#5ED79C; --ok-bg:#12352A; --warn:#F2BC55; --warn-bg:#3B2D0F; --bad:#FF8A8A; --bad-bg:#4A1420;
+  --overlay:rgba(0,0,0,.65); color-scheme:dark;
+  --grad:linear-gradient(120deg,#7E22CE 0%,#C026D3 45%,#E11D48 100%);
+  --glow1:rgba(168,34,206,.28); --glow2:rgba(225,29,72,.24); --shadow:0 10px 30px rgba(0,0,0,.45);
   --display:'Unbounded','Onest',system-ui,sans-serif; --body:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0B0820; --panel:#151131; --panel2:#1E1944; --ink:#F1EEFF; --ink2:#ABA3D0; --line:#2E2760;
-    --accent:#A78BFA; --accent-ink:#0B0820; --accent-soft:#2A1F5C; --accent-text:#C4B5FD;
-    --ok:#5ED79C; --ok-bg:#12352A; --warn:#F2BC55; --warn-bg:#3B2D0F; --bad:#FF9188; --bad-bg:#401B19;
-    --overlay:rgba(0,0,0,.6); color-scheme:dark;
-    --grad:linear-gradient(120deg,#8B5CF6 0%,#EC4899 60%,#F59E0B 100%);
-    --glow1:rgba(139,92,246,.22); --glow2:rgba(236,72,153,.14); --shadow:0 8px 28px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0B0820; --panel:#151131; --panel2:#1E1944; --ink:#F1EEFF; --ink2:#ABA3D0; --line:#2E2760;
-  --accent:#A78BFA; --accent-ink:#0B0820; --accent-soft:#2A1F5C; --accent-text:#C4B5FD;
-  --ok:#5ED79C; --ok-bg:#12352A; --warn:#F2BC55; --warn-bg:#3B2D0F; --bad:#FF9188; --bad-bg:#401B19;
-  --overlay:rgba(0,0,0,.6); color-scheme:dark;
-  --grad:linear-gradient(120deg,#8B5CF6 0%,#EC4899 60%,#F59E0B 100%);
-  --glow1:rgba(139,92,246,.22); --glow2:rgba(236,72,153,.14); --shadow:0 8px 28px rgba(0,0,0,.35);
+:root[data-theme="light"]{
+  --bg:#FBEEF4; --panel:#FFFFFF; --panel2:#FDF2F8; --ink:#2A0A1F; --ink2:#6B4A60; --line:#F0D2E2;
+  --accent:#BE123C; --accent-ink:#FFFFFF; --accent-soft:#FFE4EC; --accent-text:#9F1239;
+  --ok:#0F7A49; --ok-bg:#DFF3E8; --warn:#8F5600; --warn-bg:#FFEFCF; --bad:#B3261E; --bad-bg:#FCE3E0;
+  --overlay:rgba(40,5,25,.5); color-scheme:light;
+  --grad:linear-gradient(120deg,#7E22CE 0%,#C026D3 45%,#E11D48 100%);
+  --glow1:rgba(192,38,211,.22); --glow2:rgba(225,29,72,.20); --shadow:0 8px 28px rgba(120,10,60,.10);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -281,11 +271,11 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .hero>div:first-child .lead{color:rgba(255,255,255,.92)}
 .hero .flow{position:relative;z-index:1}
 .hero .flow li{border-color:rgba(255,255,255,.28)!important;color:#fff}
-.hero .flow li::before{background:#fff;color:#7C3AED;font-weight:800}
+.hero .flow li::before{background:#fff;color:#BE185D;font-weight:800}
 .tabs a{border-top:4px solid var(--tc)}
 .tabs .ti{background:var(--tc);color:#fff}
-.tabs a[data-tab="builder"]{--tc:#7C3AED}.tabs a[data-tab="model-3d"]{--tc:#0891B2}.tabs a[data-tab="prebuilt"]{--tc:#DB2777}
-.tabs a[data-tab="laptops"]{--tc:#EA580C}.tabs a[data-tab="headsets"]{--tc:#16A34A}.tabs a[data-tab="used"]{--tc:#CA8A04}
+.tabs a[data-tab="builder"]{--tc:#9333EA}.tabs a[data-tab="model-3d"]{--tc:#C026D3}.tabs a[data-tab="prebuilt"]{--tc:#DB2777}
+.tabs a[data-tab="laptops"]{--tc:#E11D48}.tabs a[data-tab="headsets"]{--tc:#BE123C}.tabs a[data-tab="used"]{--tc:#7C3AED}
 .tabs a[aria-current="page"]{border-top-color:transparent;transform:translateY(-2px);box-shadow:0 12px 28px var(--glow1)}
 .help{font-size:15px;padding:14px 16px;align-items:center}
 .help .hi{font-size:26px;line-height:1;flex:none}
@@ -302,6 +292,30 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .go{height:56px;font-size:17px}
 .res-head h2{font-size:26px}
 @media (max-width:640px){.hero>div:first-child{padding:24px 20px;border-radius:18px}}
+.hs-cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.hs-cat{display:grid;gap:4px;justify-items:start;text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.hs-cat:hover{transform:translateY(-2px);border-color:var(--accent)}
+.hs-cat .ce{font-size:28px;line-height:1}
+.hs-cat .cn{font-weight:700;font-size:15.5px}
+.hs-cat .cd{font-size:12.5px;color:var(--ink2);line-height:1.35}
+.hs-cat .cc{font-size:12px;font-weight:600;color:var(--accent-text)}
+.hs-cat[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff}
+.hs-cat[aria-pressed="true"] .cd,.hs-cat[aria-pressed="true"] .cc{color:rgba(255,255,255,.9)}
+.hs-bar{padding:18px 20px;display:grid;gap:14px;margin-bottom:14px}
+.hs-search{position:relative}
+.hs-search input{height:50px;font-size:16px;padding-left:44px;border-radius:12px}
+.hs-search span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
+.hs-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.hs-row .lbl{font-size:13px;font-weight:700;color:var(--ink);min-width:110px}
+.hs-row select,.hs-row .inp.sm{height:34px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:0 8px;max-width:200px}
+.hs-row .inp.sm{width:130px}
+.hs-res{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:6px 0 4px}
+.hs-res b{font:600 18px var(--display)}
+.hs-tip{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:14px;margin:8px 0 0}
+.hs-card .pre-btns .btn.pri{background:var(--grad);color:#fff;border:0}
+.hs-card h3{font-size:17px}
+@media (max-width:900px){.hs-cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.hs-cats{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-row .lbl{min-width:100%}}
 @media (prefers-reduced-motion:reduce){.bar>div{transition:none}.spin{animation-duration:2s}}
 </style>
 
@@ -458,9 +472,10 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   <section id="viewHs" hidden>
     <div class="help"><span class="hi" aria-hidden="true">💡</span><div><b data-i="how"></b><span data-i="help_hs"></span></div></div>
     <div class="res-head"><h2 data-i="hs_title"></h2><p data-i="hs_note"></p></div>
-    <div class="panel hs-filters" id="hsFilters"></div>
-    <div id="hsOnly"></div>
+    <div id="hsFilters"></div>
+    <div class="hs-res" id="hsRes"></div>
     <div class="hs-grid" id="hsList"></div>
+    <div id="hsOnly" style="margin-top:16px"></div>
   </section>
 </div>
 
@@ -561,7 +576,7 @@ help_builder:['1) выберите страну и бюджет, 2) отметь
 help_3d:['Здесь ваша сборка из вкладки «Собрать ПК». Тяните мышью или пальцем, чтобы вращать, колёсико или «+/−» приближают. Нажмите на деталь, чтобы узнать, что это. Справа можно поменять цвет корпуса и подсветку.','This is your build from the “Build a PC” tab. Drag to rotate, scroll or use +/− to zoom. Click a part to see what it is. On the right you can change the case colour and lighting.','Bu, “PC topla” sekmesindeki toplamanız. Döndürmek için sürükleyin, yakınlaştırmak için tekerlek veya +/− kullanın. Ne olduğunu görmek için parçaya tıklayın. Sağda kasa rengini ve ışığı değiştirebilirsiniz.'],
 help_pre:['Не хотите собирать сами? Здесь готовые компьютеры. Кнопки открывают поиск в магазинах, сам сайт ничего не продаёт.','Don’t want to build it yourself? Here are ready-made PCs. The buttons open a store search, the site itself sells nothing.','Kendiniz toplamak istemiyor musunuz? Burada hazır bilgisayarlar var. Düğmeler mağaza aramasını açar, site bir şey satmaz.'],
 help_nb:['Настройте фильтры (цена, задача), и список ноутбуков ниже обновится. Модель сверху можно покрутить. Кнопка у ноутбука открывает поиск в магазинах.','Set the filters (price, purpose) and the laptop list below updates. You can rotate the model on top. The button on each laptop opens a store search.','Filtreleri (fiyat, amaç) seçin, aşağıdaki liste güncellenir. Üstteki modeli döndürebilirsiniz. Her dizüstündeki düğme mağaza aramasını açar.'],
-help_hs:['Выберите в фильтрах тип (наушники, мышь, клавиатура…) и бюджет, ниже появятся подходящие варианты.','Choose a type (headset, mouse, keyboard…) and a budget in the filters, matching options appear below.','Filtrelerde tür (kulaklık, fare, klavye…) ve bütçe seçin, uygun seçenekler aşağıda çıkar.'],
+help_hs:['1) нажмите большую карточку: наушники, мыши, клавиатуры или коврики, 2) выберите цену кнопкой «до …», 3) если знаете модель, впишите её в поиск. Кнопка 🔎 у товара открывает его в магазине.','1) tap a big card: headsets, mice, keyboards or pads, 2) pick a price with an “up to …” button, 3) if you know the model, type it in search. The 🔎 button opens the item in a store.','1) büyük karta dokunun: kulaklık, fare, klavye veya altlık, 2) “… altı” düğmesiyle fiyat seçin, 3) modeli biliyorsanız aramaya yazın. 🔎 düğmesi ürünü mağazada açar.'],
 help_used:['Б/у значит «бывшее в употреблении», то есть с рук, обычно дешевле. Выберите категорию и нажмите кнопку площадки: откроется поиск объявлений в вашей стране. Проверяйте товар перед покупкой.','Used means second-hand, usually cheaper. Pick a category and press a marketplace button: it opens a listing search in your country. Check the item before you buy.','İkinci el genelde daha ucuzdur. Bir kategori seçin ve pazar yeri düğmesine basın: ülkenizde ilan araması açılır. Almadan önce ürünü kontrol edin.'],
 v_click:['Нажмите на деталь, чтобы выбрать её, двойной клик приближает. Тяните, чтобы вращать.','Click a part to select it, double-click to zoom in. Drag to rotate.','Parçayı seçmek için tıklayın, yakınlaştırmak için çift tıklayın. Döndürmek için sürükleyin.'],
 v_explode:['Разобрать на части','Explode view','Parçalara ayır'], v_resetview:['Сбросить ракурс','Reset view','Görünümü sıfırla'],
@@ -594,8 +609,25 @@ used_tip5:["Сверьте серийный номер, узнайте оста�
 used_g_fb:["Facebook Marketplace", "Facebook Marketplace", "Facebook Marketplace"],
 used_g_web:["Поиск в Google", "Google search", "Google araması"],
 hs_cat:["Тип", "Type", "Tür"],
-hs_c_all:["Всё", "All", "Tümü"],
-hs_c_h:["Гарнитуры", "Headsets", "Kulaklıklar"],
+hs_c_all:["Всё", "Everything", "Tümü"],
+hs_cd_all:["Показать все товары сразу","Show every item at once","Tüm ürünleri göster"],
+hs_cd_h:["Наушники с микрофоном для игр и звонков","Headphones with a mic for games and calls","Oyun ve görüşme için mikrofonlu kulaklık"],
+hs_cd_m:["Компьютерные мышки для игр и работы","Computer mice for games and work","Oyun ve iş için fareler"],
+hs_cd_k:["Клавиатуры: игровые, тихие, компактные","Keyboards: gaming, quiet, compact","Klavyeler: oyun, sessiz, kompakt"],
+hs_cd_p:["Коврик под мышку: чтобы она скользила ровно","A pad so the mouse glides smoothly","Farenin düzgün kayması için altlık"],
+hs_cnt:["{n} шт.","{n} items","{n} ürün"],
+hs_search_ph:["Поиск по названию или бренду, например HyperX","Search by name or brand, e.g. HyperX","Ad veya markaya göre ara, ör. HyperX"],
+hs_price:["Цена","Price","Fiyat"],
+hs_upto:["до {p}","up to {p}","{p} altı"],
+hs_own:["своя сумма","own amount","kendi tutarınız"],
+hs_reset:["Сбросить всё","Reset all","Sıfırla"],
+hs_found:["Найдено: {n}","Found: {n}","Bulunan: {n}"],
+hs_tip_all:["Сначала выберите, что ищете: наушники, мышь, клавиатуру или коврик. Потом укажите цену.","First pick what you need: headset, mouse, keyboard or pad. Then set a price.","Önce ne aradığınızı seçin: kulaklık, fare, klavye veya altlık. Sonra fiyatı belirleyin."],
+hs_tip_h:["Для игр и звонков берите с микрофоном. Беспроводные удобнее, но дороже и их надо заряжать. «Шумоподавление» глушит звуки вокруг.","For games and calls get one with a mic. Wireless is comfier but costs more and needs charging. Noise cancelling blocks outside sound.","Oyun ve görüşme için mikrofonlu alın. Kablosuz daha rahat ama pahalı ve şarj ister. Gürültü engelleme dış sesi keser."],
+hs_tip_m:["DPI это чувствительность: для обычных задач хватит любой. Лёгкая мышь (до 70 г) удобнее в шутерах.","DPI is sensitivity: any value is fine for everyday use. A light mouse (under 70 g) helps in shooters.","DPI hassasiyettir: günlük kullanım için her değer yeter. Hafif fare (70 g altı) nişancı oyunlarında rahattır."],
+hs_tip_k:["Механические клавиатуры приятнее и служат дольше. Без цифрового блока (TKL, 75%) освобождают место для мыши.","Mechanical keyboards feel nicer and last longer. Compact ones (TKL, 75%) free up room for the mouse.","Mekanik klavyeler daha keyifli ve dayanıklıdır. Kompakt olanlar (TKL, %75) fareye yer açar."],
+hs_tip_p:["Чем больше коврик, тем свободнее руке. Тканевые подходят почти всем.","A bigger pad gives your hand more room. Cloth pads suit almost everyone.","Büyük altlık elinize daha çok alan verir. Kumaş altlıklar çoğu kişiye uyar."],
+hs_c_h:["Наушники", "Headsets", "Kulaklıklar"],
 hs_c_p:["Коврики", "Mouse pads", "Mouse pad"],
 hs_c_m:["Мыши", "Mice", "Fareler"],
 hs_c_k:["Клавиатуры", "Keyboards", "Klavyeler"],
@@ -2313,44 +2345,63 @@ const HSH=[
 ].map(a=>({id:a[0],cat:'h',brand:a[1],name:a[2],conn:a[3],price:a[4],uses:a[5],mic:!!a[6],anc:!!a[7],bat:a[8]}));
 HS.push(...HSX,...HSH);
 const HS_SEARCH_ONLY=['Ajazz','Attack Shark'];
-const hs={cat:'all',brand:'all',conn:'any',use:'any',max:0,sort:'pa'};
+const hs={cat:'h',brand:'all',conn:'any',use:'any',max:0,sort:'pa',q:''};
 const HS_Q={h:'headset',p:'mouse pad',m:'gaming mouse',k:'keyboard'};
 function hsBrands(){return [...new Set(HS.filter(h=>hs.cat==='all'||h.cat===hs.cat).map(h=>h.brand))];}
 function hsList(){
   const maxUSD=hs.max>0?hs.max/S.rate:Infinity;
-  let a=HS.filter(h=>(hs.cat==='all'||h.cat===hs.cat)&&(hs.brand==='all'||h.brand===hs.brand)&&(hs.conn==='any'||h.conn===hs.conn)&&(hs.use==='any'||h.uses.includes(hs.use))&&h.price<=maxUSD);
+  const q=hs.q.trim().toLowerCase();
+  let a=HS.filter(h=>(!q||(h.brand+' '+h.name+' '+(h.spec||'')).toLowerCase().includes(q))&&(hs.cat==='all'||h.cat===hs.cat)&&(hs.brand==='all'||h.brand===hs.brand)&&(hs.conn==='any'||h.conn===hs.conn)&&(hs.use==='any'||h.uses.includes(hs.use))&&h.price<=maxUSD);
   a.sort(hs.sort==='pd'?(x,y)=>y.price-x.price:hs.sort==='nm'?(x,y)=>(x.brand+x.name).localeCompare(y.brand+y.name):(x,y)=>x.price-y.price);
   return a;
 }
 function hsLinks(h){
   const qq=encodeURIComponent(h.brand+' '+h.name+' '+HS_Q[h.cat]);
-  return (STORES[S.country]||STORES.DEFAULT).map(s=>`<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(s[1]+qq)}">${esc(s[0])}</a>`).join('');
+  return (STORES[S.country]||STORES.DEFAULT).map((s,i)=>`<a class="btn sm${i?'':' pri'}" target="_blank" rel="noopener noreferrer" href="${esc(s[1]+qq)}">${i?'':'🔎 '}${esc(s[0])}</a>`).join('');
 }
+function hsNice(usd){const v=usd*S.rate;const p=Math.pow(10,Math.floor(Math.log10(v)));return Math.round(v/p*2)/2*p;}
 function renderHsFilters(){
   const el=$('hsFilters');if(!el)return;
-  const chip=(grp,val,label)=>`<button type="button" class="chip sm" data-hs="${grp}" data-v="${val}" aria-pressed="${hs[grp]===val}">${esc(label)}</button>`;
-  el.innerHTML=`
-  <div class="grp"><label class="lbl" for="hsMax">${t('hs_budget')} (${S.currency})</label><input class="inp" id="hsMax" type="number" inputmode="numeric" min="0" step="any" value="${hs.max||''}" placeholder="${t('hs_nolimit')}"></div>
-  <div class="grp wide"><span class="lbl">${t('hs_cat')}</span><div class="chips">${[['all','hs_c_all'],['h','hs_c_h'],['p','hs_c_p'],['m','hs_c_m'],['k','hs_c_k']].map(a=>chip('cat',a[0],t(a[1]))).join('')}</div></div>
-  ${hs.cat==='p'?'':`<div class="grp"><span class="lbl">${t('hs_conn')}</span><div class="chips">${[['any',t('hs_any')],['wired',t('hs_wired')],['wireless',t('hs_wireless')]].map(a=>chip('conn',a[0],a[1])).join('')}</div></div>`}
-  <div class="grp"><span class="lbl">${t('hs_use')}</span><div class="chips">${[['any',t('hs_any')],['g',t('hs_u_g')],['s',t('hs_u_s')],['o',t('hs_u_o')]].map(a=>chip('use',a[0],a[1])).join('')}</div></div>
-  <div class="grp"><span class="lbl">${t('hs_brand')}</span><div class="chips">${chip('brand','all',t('hs_all'))}${hsBrands().map(b=>chip('brand',b,b)).join('')}</div></div>
-  <div class="grp"><label class="lbl" for="hsSort">${t('sort')}</label><select id="hsSort"><option value="pa">${t('sPriceA')}</option><option value="pd">${t('sPriceD')}</option><option value="nm">${t('hs_byname')}</option></select></div>`;
-  $('hsSort').value=hs.sort;
+  const chip=(grp,val,label)=>`<button type="button" class="chip sm" data-hs="${grp}" data-v="${val}" aria-pressed="${String(hs[grp])===String(val)}">${esc(label)}</button>`;
+  const cats=[['all','🛒'],['h','🎧'],['m','🖱️'],['k','⌨️'],['p','🟪']];
+  const cnt=c=>c==='all'?HS.length:HS.filter(h=>h.cat===c).length;
+  const prices=[25,50,100,200].map(hsNice);
+  el.innerHTML=`<div class="hs-cats" role="group">${cats.map(([c,e])=>`<button type="button" class="hs-cat" data-hs="cat" data-v="${c}" aria-pressed="${hs.cat===c}"><span class="ce" aria-hidden="true">${e}</span><span class="cn">${t('hs_c_'+c)}</span><span class="cd">${t('hs_cd_'+c)}</span><span class="cc">${t('hs_cnt',{n:cnt(c)})}</span></button>`).join('')}</div>
+  <div class="panel hs-bar">
+    <label class="hs-search"><span aria-hidden="true">🔍</span><input class="inp" id="hsQ" type="search" value="${esc(hs.q)}" placeholder="${esc(t('hs_search_ph'))}" aria-label="${esc(t('hs_search_ph'))}"></label>
+    <div class="hs-row"><span class="lbl">💰 ${t('hs_price')}</span>${chip('max',0,t('hs_nolimit'))}${prices.map(v=>chip('max',v,t('hs_upto',{p:fmt(v)}))).join('')}<input class="inp sm" id="hsMax" type="number" inputmode="numeric" min="0" step="any" value="${hs.max&&!prices.includes(hs.max)?hs.max:''}" placeholder="${esc(t('hs_own'))}" aria-label="${esc(t('hs_budget'))}"></div>
+    ${hs.cat==='p'?'':`<div class="hs-row"><span class="lbl">🔌 ${t('hs_conn')}</span>${[['any',t('hs_any')],['wired',t('hs_wired')],['wireless',t('hs_wireless')]].map(a=>chip('conn',a[0],a[1])).join('')}</div>`}
+    <div class="hs-row"><span class="lbl">🎯 ${t('hs_use')}</span>${[['any',t('hs_any')],['g',t('hs_u_g')],['s',t('hs_u_s')],['o',t('hs_u_o')]].map(a=>chip('use',a[0],a[1])).join('')}</div>
+    <div class="hs-row"><span class="lbl">🏷️ ${t('hs_brand')}</span><select id="hsBrand"><option value="all">${t('hs_all')}</option>${hsBrands().sort().map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('')}</select>
+      <span class="lbl" style="min-width:auto;margin-left:8px">↕️ ${t('sort')}</span><select id="hsSort"><option value="pa">${t('sPriceA')}</option><option value="pd">${t('sPriceD')}</option><option value="nm">${t('hs_byname')}</option></select>
+      <button type="button" class="btn sm" id="hsReset">✖ ${t('hs_reset')}</button></div>
+    <p class="hs-tip">💡 ${t('hs_tip_'+hs.cat)}</p>
+  </div>`;
+  $('hsSort').value=hs.sort;$('hsBrand').value=hs.brand;
 }
 function renderHsList(){
   const a=hsList(),el=$('hsList');if(!el)return;
+  $('hsRes').innerHTML=`<b>${t('hs_found',{n:a.length})}</b>`;
   el.innerHTML=a.length?a.map(h=>`<article class="panel hs-card"><div class="hs-top"><span class="hs-brand">${esc(h.brand)}</span><b class="hs-price">${money(h.price)}</b></div><h3>${esc(h.name)}</h3>
     <div class="hs-tags"><span class="acc">${t('hs_c_'+h.cat)}</span>${h.conn?`<span>${t(h.conn==='wired'?'hs_wired1':'hs_wireless1')}</span>`:''}${h.cat==='h'?`<span>${t(h.mic?'hs_mic':'hs_nomic')}</span>${h.anc?`<span class="acc">${t('hs_anc')}</span>`:''}${h.bat?`<span>${t('hs_bat',{h:h.bat})}</span>`:''}`:`<span>${esc(h.spec)}</span>`}</div>
     <div class="pre-btns">${hsLinks(h)}</div></article>`).join(''):`<p class="empty">${t('hs_none')}</p>`;
-  const only=(hs.brand==='all'&&(hs.cat==='all'||hs.cat==='h'))?HS_SEARCH_ONLY:[];
+  const only=(hs.brand==='all'&&!hs.q&&(hs.cat==='all'||hs.cat==='h'))?HS_SEARCH_ONLY:[];
   $('hsOnly').innerHTML=only.length?`<div class="panel pre-card"><p>${t('hs_only')}</p><div class="pre-btns">${only.map(b=>(STORES[S.country]||STORES.DEFAULT).slice(0,2).map(s=>`<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(s[1]+encodeURIComponent(b+' headset'))}">${esc(b)} · ${esc(s[0])}</a>`).join('')).join('')}</div></div>`:'';
 }
 function renderHs(){renderHsFilters();renderHsList();}
 function hsEvents(){
-  $('viewHs').addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(!b)return;hs[b.dataset.hs]=b.dataset.v;if(b.dataset.hs==='cat'){hs.brand='all';if(hs.cat==='p')hs.conn='any';}renderHs();});
-  $('viewHs').addEventListener('change',e=>{if(e.target.id==='hsSort'){hs.sort=e.target.value;renderHsList();}});
-  $('viewHs').addEventListener('input',e=>{if(e.target.id==='hsMax'){const v=parseFloat(e.target.value);hs.max=v>0?v:0;renderHsList();}});
+  $('viewHs').addEventListener('click',e=>{
+    if(e.target.closest('#hsReset')){Object.assign(hs,{cat:'h',brand:'all',conn:'any',use:'any',max:0,sort:'pa',q:''});renderHs();return;}
+    const b=e.target.closest('[data-hs]');if(!b)return;const k=b.dataset.hs;
+    hs[k]=k==='max'?(+b.dataset.v||0):b.dataset.v;
+    if(k==='cat'){hs.brand='all';if(hs.cat==='p')hs.conn='any';}
+    renderHs();
+  });
+  $('viewHs').addEventListener('change',e=>{if(e.target.id==='hsSort'){hs.sort=e.target.value;renderHsList();}if(e.target.id==='hsBrand'){hs.brand=e.target.value;renderHsList();}});
+  $('viewHs').addEventListener('input',e=>{
+    if(e.target.id==='hsQ'){hs.q=e.target.value;renderHsList();}
+    if(e.target.id==='hsMax'){const v=parseFloat(e.target.value);hs.max=v>0?v:0;renderHsList();$('viewHs').querySelectorAll('[data-hs="max"]').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.v===hs.max)));}
+  });
   $('viewPre').addEventListener('click',e=>{if(e.target.closest('#preCopy'))copyList();});
 }
 
@@ -2760,7 +2811,7 @@ function init(){
   $('langSel').addEventListener('change',e=>{S.lang=e.target.value;save();$('city').value=S.city;applyI18n();renderResult();refreshTabs();});
   $('themeBtn').addEventListener('click',()=>{
     const cur=document.documentElement.getAttribute('data-theme');
-    const dark=cur?cur==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    const dark=cur?cur==='dark':true;
     S.theme=dark?'light':'dark';document.documentElement.setAttribute('data-theme',S.theme);save();
   });
   $('country').addEventListener('change',e=>{S.country=e.target.value;S.city='';$('city').value='';fillCities();setCurrency(country().cur,true);save();if(S.build)renderResult();refreshTabs();});
