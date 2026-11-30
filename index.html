@@ -13,29 +13,35 @@
 <style>
 /* Layout: pitch + brief form on top; below it a build sheet: parts list on the left, sticky manifest (total, compatibility, AI note) on the right. */
 :root{
-  --bg:#E8ECF1; --panel:#FFFFFF; --panel2:#F2F5F8; --ink:#101A24; --ink2:#4B5967; --line:#D3DAE2;
-  --accent:#2D4BFF; --accent-ink:#FFFFFF; --accent-soft:#E3E8FF; --accent-text:#2339C9;
+  --bg:#F4F0FF; --panel:#FFFFFF; --panel2:#F5F1FF; --ink:#1A1033; --ink2:#5B5478; --line:#E2DAF7;
+  --accent:#7C3AED; --accent-ink:#FFFFFF; --accent-soft:#EFE7FF; --accent-text:#5B21B6;
   --ok:#0F7A49; --ok-bg:#DFF3E8; --warn:#8F5600; --warn-bg:#FFEFCF; --bad:#B3261E; --bad-bg:#FCE3E0;
-  --overlay:rgba(8,14,20,.5);
+  --overlay:rgba(20,10,40,.5);
+  --grad:linear-gradient(120deg,#7C3AED 0%,#DB2777 60%,#F97316 100%);
+  --glow1:rgba(124,58,237,.16); --glow2:rgba(236,72,153,.12); --shadow:0 8px 28px rgba(76,29,149,.10);
   --display:'Unbounded','Onest',system-ui,sans-serif; --body:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0C1218; --panel:#141C25; --panel2:#1A2430; --ink:#E7ECF1; --ink2:#9AA9B8; --line:#263341;
-    --accent:#8DA1FF; --accent-ink:#0C1218; --accent-soft:#1D2650; --accent-text:#A9B8FF;
+    --bg:#0B0820; --panel:#151131; --panel2:#1E1944; --ink:#F1EEFF; --ink2:#ABA3D0; --line:#2E2760;
+    --accent:#A78BFA; --accent-ink:#0B0820; --accent-soft:#2A1F5C; --accent-text:#C4B5FD;
     --ok:#5ED79C; --ok-bg:#12352A; --warn:#F2BC55; --warn-bg:#3B2D0F; --bad:#FF9188; --bad-bg:#401B19;
     --overlay:rgba(0,0,0,.6); color-scheme:dark;
+    --grad:linear-gradient(120deg,#8B5CF6 0%,#EC4899 60%,#F59E0B 100%);
+    --glow1:rgba(139,92,246,.22); --glow2:rgba(236,72,153,.14); --shadow:0 8px 28px rgba(0,0,0,.35);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0C1218; --panel:#141C25; --panel2:#1A2430; --ink:#E7ECF1; --ink2:#9AA9B8; --line:#263341;
-  --accent:#8DA1FF; --accent-ink:#0C1218; --accent-soft:#1D2650; --accent-text:#A9B8FF;
+  --bg:#0B0820; --panel:#151131; --panel2:#1E1944; --ink:#F1EEFF; --ink2:#ABA3D0; --line:#2E2760;
+  --accent:#A78BFA; --accent-ink:#0B0820; --accent-soft:#2A1F5C; --accent-text:#C4B5FD;
   --ok:#5ED79C; --ok-bg:#12352A; --warn:#F2BC55; --warn-bg:#3B2D0F; --bad:#FF9188; --bad-bg:#401B19;
   --overlay:rgba(0,0,0,.6); color-scheme:dark;
+  --grad:linear-gradient(120deg,#8B5CF6 0%,#EC4899 60%,#F59E0B 100%);
+  --glow1:rgba(139,92,246,.22); --glow2:rgba(236,72,153,.14); --shadow:0 8px 28px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px 500px at 8% -10%,var(--glow1),transparent 60%),radial-gradient(800px 500px at 100% 0%,var(--glow2),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh;color:var(--ink);font:15px/1.5 var(--body);-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--accent-text)}
@@ -45,23 +51,23 @@ a{color:var(--accent-text)}
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
 .logo{display:flex;align-items:center;gap:10px;font:700 15px var(--display);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.logo svg{color:var(--accent)}
+.logo svg{color:#fff;background:var(--grad);border-radius:9px;padding:3px;box-shadow:0 4px 14px var(--glow1)}
 .ctl{display:flex;align-items:center;gap:8px}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:2px}
 .seg button{border:0;background:transparent;border-radius:6px;padding:5px 11px;font-weight:600;font-size:13px;color:var(--ink2)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button[aria-pressed="true"]{background:var(--grad);color:#fff}
 .icon-btn{width:36px;height:36px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink2)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);gap:48px;align-items:start;padding-block:28px 36px}
-.hero h1{font:500 clamp(26px,3.3vw,40px)/1.14 var(--display);letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.hero h1{font:500 clamp(26px,3.3vw,40px)/1.14 var(--display);letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{color:var(--ink2);font-size:17px;max-width:46ch;margin:0 0 28px}
 .flow{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:420px;counter-reset:s}
 .flow li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-weight:500}
-.flow li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+.flow li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:600}
 .flow li:last-child{border-bottom:1px solid var(--line)}
 
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 .form{padding:22px;display:grid;gap:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fld{display:grid;gap:6px;min-width:0}
@@ -82,7 +88,8 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text)}
 .ex{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2)}
 .ex button{border:0;background:none;padding:0;text-align:left;color:var(--accent-text);text-decoration:underline;text-underline-offset:3px;font-size:13px}
-.go{height:48px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.go{height:48px;border:0;border-radius:12px;background:var(--grad);color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 22px var(--glow2);transition:transform .15s,filter .15s;display:flex;align-items:center;justify-content:center;gap:10px}
+.go:hover{transform:translateY(-1px);filter:brightness(1.07)}
 .go[disabled]{opacity:.75;cursor:progress}
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -116,9 +123,9 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 
 .sum{padding:22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);max-height:calc(100vh - 32px);overflow:auto}
 .sum h3{font-size:13px;font-weight:500;color:var(--ink2);margin:0 0 4px}
-.total{font:500 32px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.total{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font:500 32px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;margin:14px 0 8px;border:1px solid var(--line)}
-.bar>div{height:100%;background:var(--accent);border-radius:3px;transition:width .35s ease}
+.bar>div{height:100%;background:var(--grad);border-radius:3px;transition:width .35s ease}
 .bar.over>div{background:var(--bad)}
 .kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0;font-variant-numeric:tabular-nums}
 .kv span:first-child{color:var(--ink2)}
@@ -134,8 +141,8 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .chk svg{margin-top:2px}
 .chk .ok svg{color:var(--ok)} .chk .warn svg{color:var(--warn)} .chk .error svg{color:var(--bad)}
 .chk .error{color:var(--bad);font-weight:500}
-.fix{margin-top:12px;width:100%;justify-content:center;border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
-.fix:hover{background:var(--accent)}
+.fix{margin-top:12px;width:100%;justify-content:center;border:0;background:var(--grad);color:#fff}
+.fix:hover{background:var(--grad);filter:brightness(1.07)}
 .ai h3{display:flex;align-items:center;gap:8px}
 .ai p{margin:6px 0 0;font-size:14px;line-height:1.55}
 .ai .note{color:var(--ink2);font-size:12.5px}
@@ -213,9 +220,19 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   .opt .side{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:10px}
 }
 
-.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
-.tabs a{padding:7px 16px;border-radius:8px;font-weight:600;font-size:14px;color:var(--ink2);text-decoration:none}
-.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:4px 0 18px}
+.tabs a{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.tabs a:hover{transform:translateY(-2px);border-color:var(--accent)}
+.tabs .ti{grid-row:1 / 3;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:var(--accent-soft)}
+.tabs .tl{font-weight:700;font-size:14.5px;line-height:1.2}
+.tabs .td{font-size:12px;line-height:1.3;color:var(--ink2)}
+.tabs a[aria-current="page"]{background:var(--grad);border-color:transparent;color:#fff}
+.tabs a[aria-current="page"] .td{color:rgba(255,255,255,.88)}
+.tabs a[aria-current="page"] .ti{background:rgba(255,255,255,.22)}
+.help{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:14px;line-height:1.5}
+.help b{color:var(--accent-text);white-space:nowrap}
+@media (max-width:1100px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tabs a{padding:10px}.tabs .ti{width:32px;height:32px;font-size:17px}.tabs .td{font-size:11.5px}.help{flex-direction:column;gap:2px}}
 .langsel{height:34px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:0 8px;font:600 13px var(--body);max-width:140px}
 .open3d{display:flex;justify-content:center;margin-top:14px;text-decoration:none}
 .v3d{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
@@ -237,7 +254,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .v3dt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px}
 .side3d .vctl{grid-template-columns:1fr;padding:16px;border-top:0}
 @media (max-width:1020px){.v3d{grid-template-columns:minmax(0,1fr)}.stagebox{position:static}.stagebox .stage{height:min(62vh,520px)}}
-@media (max-width:640px){.tabs a{padding:7px 10px}.top{flex-wrap:wrap}}
+@media (max-width:640px){.top{flex-wrap:wrap}}
 .lead2{color:var(--ink2);margin:-6px 0 16px;max-width:70ch}
 .pre-spec{padding:20px;margin-bottom:16px}.pre-spec h3,.pre-card h3{margin:0 0 8px;font:500 16px var(--display)}
 .pre-q{font-weight:600;margin:0 0 6px}.pre-tot{margin:0 0 10px;color:var(--ink2)}.pre-tot b{color:var(--ink)}
@@ -252,7 +269,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .hs-tags{display:flex;flex-wrap:wrap;gap:6px}.hs-tags span{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--ink2)}.hs-tags .acc{background:var(--accent-soft);color:var(--accent-text)}
 .nb-spec{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:13.5px;color:var(--ink2)}
 .empty{color:var(--ink2);grid-column:1/-1}
-@media (max-width:760px){.pre-grid{grid-template-columns:1fr}.tabs{overflow-x:auto;max-width:100%}.tabs a{white-space:nowrap}.top{flex-direction:column;align-items:stretch}.top .ctl{justify-content:space-between}}
+@media (max-width:760px){.pre-grid{grid-template-columns:1fr}.top{flex-direction:row;align-items:center}.top .ctl{justify-content:space-between}}
 @media (prefers-reduced-motion:reduce){.bar>div{transition:none}.spin{animation-duration:2s}}
 </style>
 
@@ -262,6 +279,13 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="6" y="6" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2"/><rect x="11" y="11" width="6" height="6" rx="1" fill="currentColor"/><path d="M10 2v4M14 2v4M18 2v4M10 22v4M14 22v4M18 22v4M2 10h4M2 14h4M2 18h4M22 10h4M22 14h4M22 18h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <span>PC Builder AI</span>
     </a>
+    <div class="ctl">
+      <select class="langsel" id="langSel" aria-label="Language"></select>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
     <nav class="tabs" id="tabs" aria-label="Sections">
       <a href="#builder" id="tabB" data-tab="builder"></a>
       <a href="#model-3d" id="tab3" data-tab="model-3d"></a>
@@ -270,15 +294,9 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
       <a href="#headsets" id="tabH" data-tab="headsets"></a>
       <a href="#used" id="tabU" data-tab="used"></a>
     </nav>
-    <div class="ctl">
-      <select class="langsel" id="langSel" aria-label="Language"></select>
-      <button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-    </div>
-  </header>
 
   <div id="viewBuilder">
+  <div class="help"><b data-i="how"></b><span data-i="help_builder"></span></div>
   <section class="hero">
     <div>
       <h1 data-i="heroTitle"></h1>
@@ -324,6 +342,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   </div>
 
   <section id="view3d" hidden>
+    <div class="help"><b data-i="how"></b><span data-i="help_3d"></span></div>
     <div class="res-head"><h2 data-i="v_title"></h2><p id="v3dMeta"></p></div>
     <div class="v3d">
       <div class="panel stagebox">
@@ -356,12 +375,14 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   </section>
 
   <section id="viewPre" hidden>
+    <div class="help"><b data-i="how"></b><span data-i="help_pre"></span></div>
     <div class="res-head"><h2 data-i="pre_title"></h2></div>
     <p class="lead2" data-i="pre_lead"></p>
     <div id="preBody"></div>
   </section>
 
   <section id="viewNb" hidden>
+    <div class="help"><b data-i="how"></b><span data-i="help_nb"></span></div>
     <div class="res-head"><h2 data-i="nb_title"></h2><p data-i="nb_note"></p></div>
     <div class="v3d nb3" id="nb3">
       <div class="panel stagebox">
@@ -389,6 +410,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   </section>
 
   <section id="viewUsed" hidden>
+    <div class="help"><b data-i="how"></b><span data-i="help_used"></span></div>
     <div class="res-head"><h2 data-i="used_title"></h2><p data-i="used_note"></p></div>
     <div class="panel hs-filters" id="usedCtl"></div>
     <div id="usedRes"></div>
@@ -396,6 +418,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   </section>
 
   <section id="viewHs" hidden>
+    <div class="help"><b data-i="how"></b><span data-i="help_hs"></span></div>
     <div class="res-head"><h2 data-i="hs_title"></h2><p data-i="hs_note"></p></div>
     <div class="panel hs-filters" id="hsFilters"></div>
     <div id="hsOnly"></div>
@@ -472,11 +495,24 @@ close:['Закрыть','Close','Kapat'], yes:['есть','yes','var'], no:['н�
 issueBad:['Конфликт','Conflict','Uyumsuz'], issueWarn:['Замечание','Warning','Uyarı'],
 meta:['{c}, {k} · {p}','{c}, {k} · {p}','{c}, {k} · {p}'],
 v_title:['3D-модель вашего ПК','3D model of your PC','Bilgisayarınızın 3D modeli'],
-tab_builder:['Конфигуратор','Configurator','Yapılandırıcı'], tab_3d:['3D-модель','3D model','3D model'],
+tab_builder:['Собрать ПК','Build a PC','PC topla'], tab_3d:['3D-просмотр','3D view','3D görünüm'],
+tabd_builder:['Подбор деталей под бюджет','Parts picked for your budget','Bütçenize göre parçalar'],
+tabd_3d:['Ваша сборка вживую','See your build in 3D','Toplamanızı 3D görün'],
+tabd_pre:['Купить уже собранный','Buy one already built','Hazır toplanmış alın'],
+tabd_nb:['Подобрать ноутбук','Find a laptop','Dizüstü bulun'],
+tabd_hs:['Наушники, мыши, клавы','Headsets, mice, keyboards','Kulaklık, fare, klavye'],
+tabd_used:['Дешевле с рук','Cheaper second-hand','İkinci elden ucuza'],
+how:['Как пользоваться:','How to use:','Nasıl kullanılır:'],
+help_builder:['1) выберите страну и бюджет, 2) отметьте, для чего нужен ПК, 3) нажмите большую кнопку внизу формы. Ниже появится список деталей: «Заменить» меняет деталь, справа видно итоговую цену и проверку совместимости.','1) pick your country and budget, 2) choose what the PC is for, 3) press the big button under the form. A parts list appears below: “Swap” changes a part, and the right panel shows the total and the compatibility check.','1) ülke ve bütçeyi seçin, 2) bilgisayarın ne için olduğunu işaretleyin, 3) formun altındaki büyük düğmeye basın. Aşağıda parça listesi çıkar: “Değiştir” parçayı değiştirir, sağda toplam fiyat ve uyumluluk görünür.'],
+help_3d:['Здесь ваша сборка из вкладки «Собрать ПК». Тяните мышью или пальцем, чтобы вращать, колёсико или «+/−» приближают. Нажмите на деталь, чтобы узнать, что это. Справа можно поменять цвет корпуса и подсветку.','This is your build from the “Build a PC” tab. Drag to rotate, scroll or use +/− to zoom. Click a part to see what it is. On the right you can change the case colour and lighting.','Bu, “PC topla” sekmesindeki toplamanız. Döndürmek için sürükleyin, yakınlaştırmak için tekerlek veya +/− kullanın. Ne olduğunu görmek için parçaya tıklayın. Sağda kasa rengini ve ışığı değiştirebilirsiniz.'],
+help_pre:['Не хотите собирать сами? Здесь готовые компьютеры. Кнопки открывают поиск в магазинах, сам сайт ничего не продаёт.','Don’t want to build it yourself? Here are ready-made PCs. The buttons open a store search, the site itself sells nothing.','Kendiniz toplamak istemiyor musunuz? Burada hazır bilgisayarlar var. Düğmeler mağaza aramasını açar, site bir şey satmaz.'],
+help_nb:['Настройте фильтры (цена, задача), и список ноутбуков ниже обновится. Модель сверху можно покрутить. Кнопка у ноутбука открывает поиск в магазинах.','Set the filters (price, purpose) and the laptop list below updates. You can rotate the model on top. The button on each laptop opens a store search.','Filtreleri (fiyat, amaç) seçin, aşağıdaki liste güncellenir. Üstteki modeli döndürebilirsiniz. Her dizüstündeki düğme mağaza aramasını açar.'],
+help_hs:['Выберите в фильтрах тип (наушники, мышь, клавиатура…) и бюджет, ниже появятся подходящие варианты.','Choose a type (headset, mouse, keyboard…) and a budget in the filters, matching options appear below.','Filtrelerde tür (kulaklık, fare, klavye…) ve bütçe seçin, uygun seçenekler aşağıda çıkar.'],
+help_used:['Б/у значит «бывшее в употреблении», то есть с рук, обычно дешевле. Выберите категорию и нажмите кнопку площадки: откроется поиск объявлений в вашей стране. Проверяйте товар перед покупкой.','Used means second-hand, usually cheaper. Pick a category and press a marketplace button: it opens a listing search in your country. Check the item before you buy.','İkinci el genelde daha ucuzdur. Bir kategori seçin ve pazar yeri düğmesine basın: ülkenizde ilan araması açılır. Almadan önce ürünü kontrol edin.'],
 v_click:['Нажмите на деталь, чтобы выбрать её, двойной клик приближает. Тяните, чтобы вращать.','Click a part to select it, double-click to zoom in. Drag to rotate.','Parçayı seçmek için tıklayın, yakınlaştırmak için çift tıklayın. Döndürmek için sürükleyin.'],
 v_explode:['Разобрать на части','Explode view','Parçalara ayır'], v_resetview:['Сбросить ракурс','Reset view','Görünümü sıfırla'],
 v_parts:['Комплектующие','Components','Bileşenler'], v_open3d:['Смотреть в 3D','View in 3D','3D görüntüle'], v_inspect:['Рассмотреть','Inspect','İncele'],
-tab_used:["Б/у", "Used", "İkinci el"],
+tab_used:["Б/у (с рук)", "Used", "İkinci el"],
 used_title:["Поиск б/у: комплектующие, ноутбуки, периферия", "Find used: parts, laptops, peripherals", "İkinci el arama: parçalar, dizüstüler, çevre birimleri"],
 used_note:["Мы ничего не продаём: кнопки открывают поиск на площадках вашей страны. Цены на б/у ориентировочные.", "We don't sell anything: the buttons open a search on marketplaces in your country. Used prices are approximate.", "Biz satış yapmıyoruz: düğmeler ülkenizdeki pazar yerlerinde arama açar. İkinci el fiyatları yaklaşıktır."],
 used_cat:["Категория", "Category", "Kategori"],
@@ -1291,7 +1327,7 @@ function applyI18n(){
   $('purposes').innerHTML=['gaming','stream','office','programming','video','3d','ai','other'].map(p=>`<button type="button" class="chip" data-p="${p}" aria-pressed="${p===S.purpose}">${t('p_'+p)}</button>`).join('');
   $('examples').innerHTML=`<span>${t('exLbl')}</span>`+[1,2,3].map(i=>`<button type="button" data-ex="${i}">${esc(t('ex'+i))}</button>`).join('');
   syncBudget();
-  renderViewerUI();$('tabB').textContent=t('tab_builder');$('tab3').textContent=t('tab_3d');$('tabP').textContent=t('tab_pre');$('tabH').textContent=t('tab_hs');$('tabN').textContent=t('tab_nb');$('tabU').textContent=t('tab_used');
+  renderViewerUI();[['tabB','builder','🛠️'],['tab3','3d','🧊'],['tabP','pre','🖥️'],['tabN','nb','💻'],['tabH','hs','🎧'],['tabU','used','♻️']].forEach(([id,k,ic])=>{$(id).innerHTML=`<span class="ti" aria-hidden="true">${ic}</span><span class="tl">${esc(t('tab_'+k))}</span><span class="td">${esc(t('tabd_'+k))}</span>`;});
   $('mSort').innerHTML=[['pa','sPriceA'],['pd','sPriceD'],['pf','sPerf']].map(a=>`<option value="${a[0]}">${t(a[1])}</option>`).join('');
   $('mSort').value=swap.sort;
 }
